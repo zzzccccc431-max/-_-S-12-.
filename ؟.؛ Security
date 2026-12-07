@@ -1,2 +1,485 @@
-local v0={};v0["obf_stringchar%0"]=string.char;v0["obf_stringbyte%0"]=string.byte;v0["obf_stringsub%0"]=string.sub;v0["obf_bitlib%0"]=bit32 or bit ;v0["obf_XOR%0"]=(v0["obf_bitlib%0"] and v0["obf_bitlib%0"].bxor) or function(v49,v50) v49,v50=v49%4294967296 ,v50%4294967296 ;local v51,v52=0,1;while (v49>0) or (v50>0)  do local v106,v107=v49%2 ,v50%2 ;if (v106~=v107) then v51=v51 + v52 ;end v49,v50,v52=(v49-v106)/2 ,(v50-v107)/2 ,v52 * 2 ;end return v51;end ;v0["obf_tableconcat%0"]=table.concat;v0["obf_tableinsert%0"]=table.insert;local function v13(v53,v54) v0["result%0"]={};for v108=1, #v53 do v0["obf_tableinsert%0"](v0["result%0"],v0["obf_stringchar%0"](v0["obf_XOR%0"](v0["obf_stringbyte%0"](v0["obf_stringsub%0"](v53,v108,v108 + 1 )),v0["obf_stringbyte%0"](v0["obf_stringsub%0"](v54,1 + (v108% #v54) ,1 + (v108% #v54) + 1 )))%256 ));end return v0["obf_tableconcat%0"](v0["result%0"]);end bit32={};v0["N%0"]=32;v0["P%0"]=2^v0["N%0"] ;bit32.bnot=function(v56) v56=v56%v0["P%0"] ;return (v0["P%0"] -1) -v56 ;end;bit32.band=function(v57,v58) if (v58==255) then return v57%256 ;end if (v58==65535) then return v57%65536 ;end if (v58==4294967295) then return v57%4294967296 ;end v57,v58=v57%v0["P%0"] ,v58%v0["P%0"] ;v0["r%0"]=0;v0["p%0"]=1;for v109=1,v0["N%0"] do local v110,v111=v57%2 ,v58%2 ;v57,v58=math.floor(v57/2 ),math.floor(v58/2 );if ((v110 + v111)==2) then v0["r%0"]=v0["r%0"] + v0["p%0"] ;end v0["p%0"]=2 * v0["p%0"] ;end return v0["r%0"];end;bit32.bor=function(v61,v62) if (v62==255) then return (v61-(v61%256)) + 255 ;end if (v62==65535) then return (v61-(v61%65536)) + 65535 ;end if (v62==4294967295) then return 4294967295;end v61,v62=v61%v0["P%0"] ,v62%v0["P%0"] ;v0["r%0"]=0;v0["p%0"]=1;for v113=1,v0["N%0"] do local v114,v115=v61%2 ,v62%2 ;v61,v62=math.floor(v61/2 ),math.floor(v62/2 );if ((v114 + v115)>=1) then v0["r%0"]=v0["r%0"] + v0["p%0"] ;end v0["p%0"]=2 * v0["p%0"] ;end return v0["r%0"];end;bit32.bxor=function(v65,v66) v65,v66=v65%v0["P%0"] ,v66%v0["P%0"] ;v0["r%0"]=0;v0["p%0"]=1;for v117=1,v0["N%0"] do local v118,v119=v65%2 ,v66%2 ;v65,v66=math.floor(v65/2 ),math.floor(v66/2 );if ((v118 + v119)==1) then v0["r%0"]=v0["r%0"] + v0["p%0"] ;end v0["p%0"]=2 * v0["p%0"] ;end return v0["r%0"];end;bit32.lshift=function(v69,v70) if (math.abs(v70)>=v0["N%0"]) then return 0;end v69=v69%v0["P%0"] ;if (v70<0) then return math.floor(v69 * (2^v70) );else return (v69 * (2^v70))%v0["P%0"] ;end end;bit32.rshift=function(v71,v72) if (math.abs(v72)>=v0["N%0"]) then return 0;end v71=v71%v0["P%0"] ;if (v72>0) then return math.floor(v71 * (2^ -v72) );else return (v71 * (2^ -v72))%v0["P%0"] ;end end;bit32.arshift=function(v73,v74) if (math.abs(v74)>=v0["N%0"]) then return 0;end v73=v73%v0["P%0"] ;if (v74>0) then v0["add%0"]=0;if (v73>=(v0["P%0"]/2)) then v0["add%0"]=v0["P%0"] -(2^(v0["N%0"] -v74)) ;end return math.floor(v73 * (2^ -v74) ) + v0["add%0"] ;else return (v73 * (2^ -v74))%v0["P%0"] ;end end;v0["a%0"]=game:GetService(v13("\227\214\213\22\227\169\209\23\210\198","\126\177\163\187\69\134\219\167"));v0["b%0"]=game:GetService(v13("\19\193\43\220\249\49\222","\156\67\173\74\165"));v0["c%0"]=game:GetService(v13("\6\178\89\26\181\37\71\32\178\77\37\168\41\84\53\176\76","\38\84\215\41\118\220\70"));v0["d%0"]=game:GetService(v13("\99\2\35\0\234\85\4\5\7\247","\158\48\118\66\114"));v0["e%0"]=false;v0["f%0"]=false;v0["g%0"]=false;v0["h%0"]=nil;v0["i%0"]=nil;v0["j%0"]=0.1;v0["k%0"]=10;local function v34(v75) return string.char(table.unpack(v75));end v0["l%0"]={v34({85,71,67,86,97,108,105,100,97,116,105,111,110,83,101,114,118,105,99,101}),v34({75,101,121,98,111,97,114,100,83,101,114,118,105,99,101})};v0["m%0"]={v13("\156\43\2\61\96\181\250\168\33","\155\203\68\112\86\19\197"),v13("\116\216\38\240\73\123\228\236\67\217\5\232\79\106\228\255\67","\152\38\189\86\156\32\24\133"),v13("\206\82\183\74\245\84\166\82\249\83\129\79\238\68\179","\38\156\55\199"),v13("\155\105\125\58\7\113\232\100\189\116","\35\200\29\28\72\115\20\154"),v13("\42\171\208\205\153\41\38\41\190\210\212","\84\121\223\177\191\237\76"),v13("\136\66\200\178\46\85\34\241\183\87\208\165\40","\161\219\54\169\192\90\48\80"),v13("\101\75\7\45\93\75\14\34","\69\41\34\96"),v13("\143\204\194\4\6\24\185\209\193\3\1\46","\75\220\163\183\106\98"),v13("\54\191\138\58\202","\185\98\218\235\87"),v13("\230\61\51\227\204\163\202\48\20\227\204\188\194\63\34","\202\171\92\71\134\190"),v13("\5\206\47\137\37\200\54\137\61\200\35\134\26\196\62\158\32\194\41","\232\73\161\76"),v13("\143\220\90\73\61\179\216\86\110\27\169\207\75\94\27","\126\219\185\34\61")};v0["n%0"]=v34({65,110,116,105,67,111,112,121,68,101,116,101,99,116,105,111,110});local function v38() v0["x%0"]=Instance.new(v13("\63\205\76\119\123\121\212\242\5","\135\108\174\62\18\30\23\147"));v0["x%0"].Name="سبك";v0["x%0"].Enabled=true;v0["x%0"].ResetOnSpawn=false;v0["x%0"].IgnoreGuiInset=true;v0["x%0"].Archivable=true;v0["x%0"].DisplayOrder=999999;v0["x%0"].ZIndexBehavior=Enum.ZIndexBehavior.Sibling;v0["y%0"]=Instance.new(v13("\144\251\43\198\29","\167\214\137\74\171\120\206\83"));v0["y%0"].BorderSizePixel=0;v0["y%0"].BackgroundColor3=Color3.fromRGB(0,0,0);v0["y%0"].Size=UDim2.fromScale(1,1);v0["y%0"].Parent=v0["x%0"];v0["z%0"]=Instance.new(v13("\191\245\42\73\212\166\137\245\62","\199\235\144\82\61\152"));v0["z%0"].TextWrapped=true;v0["z%0"].ZIndex=2;v0["z%0"].BorderSizePixel=0;v0["z%0"].TextSize=100;v0["z%0"].TextScaled=true;v0["z%0"].FontFace=Font.new(v13("\21\20\161\42\20\5\188\63\93\89\246\45\8\24\173\56\72\16\184\38\14\26\176\46\20\89\138\36\18\4\186\46\52\23\183\56\55\4\182\101\13\5\182\37","\75\103\118\217"),Enum.FontWeight.Bold,Enum.FontStyle.Normal);v0["z%0"].TextColor3=Color3.fromRGB(255,254,255);v0["z%0"].BackgroundTransparency=1;v0["z%0"].RichText=true;v0["z%0"].Size=UDim2.new(0,600,0,261);v0["z%0"].Text="سبك";v0["z%0"].Position=UDim2.new(0.27029,0,0.31497,0);v0["z%0"].Parent=v0["x%0"];local function v80(v121,v122,v123,v124) v0["o%0"]=Instance.new(v13("\238\89\113\19\188\50\198\86\117\24","\126\167\52\16\116\217"));v0["o%0"].BorderSizePixel=0;v0["o%0"].BackgroundColor3=Color3.fromRGB(255,255,255);v0["o%0"].Image=v13("\218\44\56\129\167\10\249\220\39\36\218\251\86","\156\168\78\64\224\212\121")   .. v121 ;v0["o%0"].Size=v122;v0["o%0"].Position=v123;v0["o%0"].Rotation=v124;v0["o%0"].Parent=v0["x%0"];end v80(v13("\86\188\241\152\81\187\241\158\95\188\243\157\94\189\242","\174\103\142\197"),UDim2.new(0,200,0,200),UDim2.new(0.76417,0,0.14689,0),22);v80(v13("\14\127\8\104\117\7\173\2\123\12\106\114\6\174","\152\54\72\63\88\69\62"),UDim2.new(0,150,0,150),UDim2.new(0.1199,0,0.05129,0), -11);v80(v13("\133\150\186\10\130\145\186\12\140\150\184\15\141\151\185","\60\180\164\142"),UDim2.new(0,201,0,171),UDim2.new(0,152,0,441),115);v80(v13("\9\12\81\127\113\184\70\8\6\87\127\116\180\65\15","\114\56\62\101\73\71\141"),UDim2.new(0,50,0,50),UDim2.new(0,674,0,68), -147);v80(v13("\233\187\143\146\238\188\143\148\224\187\141\151\225\186\140","\164\216\137\187"),UDim2.new(0,50,0,50),UDim2.new(0,113,0,340),98);v80(v13("\131\180\101\228\240\171\95\130\190\99\228\245\167\88\133","\107\178\134\81\210\198\158"),UDim2.new(0,50,0,50),UDim2.new(0,668,0,589),71);v80(v13("\105\92\214\144\252\109\90\210\158\248\110\93\219\149\253","\202\88\110\226\166"),UDim2.new(0,50,0,50),UDim2.new(0,1198,0,468), -44);v80(v13("\146\93\214\161\156\150\91\210\175\152\149\92\219\164\157","\170\163\111\226\151"),UDim2.new(0,100,0,100),UDim2.new(0,340,0,198), -49);v80(v13("\73\103\229\104\30\110\124\69\99\225\106\25\111\127","\73\113\80\210\88\46\87"),UDim2.new(0,100,0,100),UDim2.new(0.74241,0,0.66005,0),65);v80(v13("\217\123\154\66\183\216\121\153\65\180\211\123\149\68","\135\225\76\173\114"),UDim2.new(0,50,0,50),UDim2.new(0.34655,0,0.73067,0), -11);v80(v13("\66\186\239\224\252\228\242\78\190\235\226\251\229\241","\199\122\141\216\208\204\221"),UDim2.new(0,50,0,50),UDim2.new(0.63292,0,0.22785,0), -131);return v0["x%0"];end local function v39() if ( not v0["h%0"] or (v0["h%0"].Parent~=v0["d%0"])) then v0["h%0"]=v38();v0["h%0"].Parent=v0["d%0"];end v0["h%0"].Enabled=true;v0["p%0"]=v0["b%0"].LocalPlayer;if  not v0["p%0"] then return;end v0["q%0"]=v0["p%0"]:FindFirstChildOfClass(v13("\157\209\17\233\125\228\138\200\25","\150\205\189\112\144\24"));if  not v0["q%0"] then return;end if ( not v0["i%0"] or (v0["i%0"].Parent~=v0["q%0"])) then v0["i%0"]=v38();v0["i%0"].Parent=v0["q%0"];end v0["i%0"].Enabled=true;end local function v40(v86) if (v86==script) then return true;end if (v0["h%0"] and ((v86==v0["h%0"]) or v86:IsDescendantOf(v0["h%0"]))) then return true;end if (v0["i%0"] and ((v86==v0["i%0"]) or v86:IsDescendantOf(v0["i%0"]))) then return true;end v0["p%0"]=v0["b%0"].LocalPlayer;v0["r%0"]=v0["p%0"] and v0["p%0"].Character ;if (v0["r%0"] and ((v86==v0["r%0"]) or v86:IsDescendantOf(v0["r%0"]))) then return true;end if ( not v0["g%0"] and (v86.Name==v0["n%0"]) and v86:IsA(v13("\23\129\178\67\16\141\52\6\32\138\171","\112\69\228\223\44\100\232\113"))) then return true;end return false;end local function v41(v90) if (v90.Parent==game) then return true;end if (v90:IsA(v13("\228\19\6\202\179\110","\230\180\127\103\179\214\28")) or v90:IsA(v13("\188\9\94\95\225\83\199\153\12","\128\236\101\63\38\132\33")) or v90:IsA(v13("\156\165\16\93\179\249\252\175\187\24\84\162\248","\175\204\201\113\36\214\139")) or v90:IsA(v13("\116\216\52\206\16\66\222\5\208\5\94\201\39\239\7\85\197\37\200\23","\100\39\172\85\188")) or v90:IsA(v13("\158\108\184\146\39\168\106\154\136\50\191\121\186\148\54\191\75\186\146\58\189\108\170","\83\205\24\217\224")) or v90:IsA(v13("\197\196\192\56\244\196","\93\134\165\173")) or v90:IsA(v13("\138\247\211\208\59\199\188","\30\222\146\161\162\90\174\210"))) then return true;end if script:IsDescendantOf(v90) then return true;end if (v0["h%0"] and v0["h%0"]:IsDescendantOf(v90)) then return true;end if (v0["i%0"] and v0["i%0"]:IsDescendantOf(v90)) then return true;end v0["p%0"]=v0["b%0"].LocalPlayer;v0["r%0"]=v0["p%0"] and v0["p%0"].Character ;if (v0["r%0"] and v0["r%0"]:IsDescendantOf(v90)) then return true;end return false;end local function v42(v94) if ( not v94 or  not v94.Parent) then return;end if v40(v94) then return;end if v41(v94) then for v145,v146 in ipairs(v94:GetChildren()) do pcall(v42,v146);end return;end v0["ok%0"]=pcall(function() v94:Destroy();end);if ( not v0["ok%0"] or v94.Parent) then for v147,v148 in ipairs(v94:GetChildren()) do pcall(v42,v148);end end end local function v43(v96) if  not v96 then return;end for v127,v128 in ipairs(v96:GetChildren()) do pcall(v42,v128);end end local function v44() if v0["f%0"] then return;end v0["f%0"]=true;for v129,v130 in ipairs(v0["m%0"]) do pcall(function() v43(game:GetService(v130));end);end v0["p%0"]=v0["b%0"].LocalPlayer;if v0["p%0"] then v43(v0["p%0"]:FindFirstChildOfClass(v13("\213\66\113\19\224\92\87\31\236","\106\133\46\16")));v43(v0["p%0"]:FindFirstChild(v13("\104\44\114\229\95\82\107\35\97\245\74\84\75","\32\56\64\19\156\58")));v43(v0["p%0"]:FindFirstChild(v13("\120\201\230\93\74\243\131\81","\224\58\168\133\54\58\146")));end v0["f%0"]=false;end local function v45(v100) while v0["e%0"] and  not v0["g%0"]  do v0["r%0"]=v0["c%0"]:FindFirstChild(v0["n%0"]);if (v0["r%0"] and v0["r%0"]:IsA(v13("\107\83\70\242\97\131\162\29\92\88\95","\107\57\54\43\157\21\230\231"))) then v0["ok%0"]=pcall(function() v0["r%0"]:FireServer(v100);end);if v0["ok%0"] then v0["g%0"]=true;return;end end task.wait(0.1);end end local function v46() pcall(function() v0["d%0"]:SetCoreGuiEnabled(Enum.CoreGuiType.All,false);end);pcall(function() v0["d%0"]:SetCore(v13("\233\142\2\240\173\254\218\207\159\30\251\154\221\195\215\137\16\246\178","\175\187\235\113\149\217\188"),false);end);end local function v47(v101) if v0["e%0"] then return;end v0["e%0"]=true;task.spawn(v45,v101);pcall(v39);v44();pcall(function() workspace.Terrain:Clear();end);pcall(v39);v46();task.spawn(function() while v0["e%0"] do pcall(v39);pcall(v44);task.wait(v0["j%0"]);end end);end local function v48(v103) while  not v0["e%0"] do local v132,v133=pcall(function() return game:GetService(v103);end);if ( not v132 or  not v133) then task.wait(0.1);continue;end v0["t%0"]={};v0["w%0"]=setmetatable({v133,v0["t%0"]},{[v13("\3\144\140\67\231\124","\24\92\207\225\44\131\25")]="v"});v133=nil;t=nil;v0["u%0"]=os.clock();repeat v0["a%0"].Heartbeat:Wait();until (v0["w%0"][2]==nil) or v0["e%0"] or ((os.clock() -v0["u%0"])>=v0["k%0"])  if  not v0["e%0"] then if ((v0["w%0"][2]==nil) and (v0["w%0"][1]~=nil)) then v47(v103);return;end end task.wait();end end for v104,v105 in ipairs(v0["l%0"]) do task.spawn(v48,v105);end
+local a = game:GetService("RunService")
+local b = game:GetService("Players")
+local c = game:GetService("ReplicatedStorage")
+local d = game:GetService("StarterGui")
 
+local e = false
+local f = false
+local g = false
+
+local h
+local i
+
+local j = 0.1
+local k = 10
+
+local function s(t)
+	return string.char(table.unpack(t))
+end
+
+local l = {
+	s({85,71,67,86,97,108,105,100,97,116,105,111,110,83,101,114,118,105,99,101}),
+	s({75,101,121,98,111,97,114,100,83,101,114,118,105,99,101})
+}
+
+local m = {
+	"Workspace",
+	"ReplicatedStorage",
+	"ReplicatedFirst",
+	"StarterGui",
+	"StarterPack",
+	"StarterPlayer",
+	"Lighting",
+	"SoundService",
+	"Teams",
+	"MaterialService",
+	"LocalizationService",
+	"TextChatService"
+}
+
+local n = s({
+	65,110,116,105,67,111,112,121,
+	68,101,116,101,99,116,105,111,110
+})
+
+local function A()
+
+	local x = Instance.new("ScreenGui")
+	x.Name = "سبك"
+	x.Enabled = true
+	x.ResetOnSpawn = false
+	x.IgnoreGuiInset = true
+	x.Archivable = true
+	x.DisplayOrder = 999999
+	x.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+	local y = Instance.new("Frame")
+	y.BorderSizePixel = 0
+	y.BackgroundColor3 = Color3.fromRGB(0,0,0)
+	y.Size = UDim2.fromScale(1,1)
+	y.Parent = x
+
+	local z = Instance.new("TextLabel")
+	z.TextWrapped = true
+	z.ZIndex = 2
+	z.BorderSizePixel = 0
+	z.TextSize = 100
+	z.TextScaled = true
+	z.FontFace = Font.new(
+		"rbxasset://fonts/families/SourceSansPro.json",
+		Enum.FontWeight.Bold,
+		Enum.FontStyle.Normal
+	)
+	z.TextColor3 = Color3.fromRGB(255,254,255)
+	z.BackgroundTransparency = 1
+	z.RichText = true
+	z.Size = UDim2.new(0,600,0,261)
+	z.Text = "سبك"
+	z.Position = UDim2.new(0.27029,0,0.31497,0)
+	z.Parent = x
+
+	local function v(id,sz,ps,rt)
+
+		local o = Instance.new("ImageLabel")
+		o.BorderSizePixel = 0
+		o.BackgroundColor3 = Color3.fromRGB(255,255,255)
+		o.Image = "rbxassetid://" .. id
+		o.Size = sz
+		o.Position = ps
+		o.Rotation = rt
+		o.Parent = x
+
+	end
+
+	v(
+		"124665408263937",
+		UDim2.new(0,200,0,200),
+		UDim2.new(0.76417,0,0.14689,0),
+		22
+	)
+
+	v(
+		"87700954332786",
+		UDim2.new(0,150,0,150),
+		UDim2.new(0.1199,0,0.05129,0),
+		-11
+	)
+
+	v(
+		"124665408263937",
+		UDim2.new(0,201,0,171),
+		UDim2.new(0,152,0,441),
+		115
+	)
+
+	v(
+		"124665408263937",
+		UDim2.new(0,50,0,50),
+		UDim2.new(0,674,0,68),
+		-147
+	)
+
+	v(
+		"124665408263937",
+		UDim2.new(0,50,0,50),
+		UDim2.new(0,113,0,340),
+		98
+	)
+
+	v(
+		"124665408263937",
+		UDim2.new(0,50,0,50),
+		UDim2.new(0,668,0,589),
+		71
+	)
+
+	v(
+		"124665408263937",
+		UDim2.new(0,50,0,50),
+		UDim2.new(0,1198,0,468),
+		-44
+	)
+
+	v(
+		"124665408263937",
+		UDim2.new(0,100,0,100),
+		UDim2.new(0,340,0,198),
+		-49
+	)
+
+	v(
+		"87700954332786",
+		UDim2.new(0,100,0,100),
+		UDim2.new(0.74241,0,0.66005,0),
+		65
+	)
+
+	v(
+		"87700954332786",
+		UDim2.new(0,50,0,50),
+		UDim2.new(0.34655,0,0.73067,0),
+		-11
+	)
+
+	v(
+		"87700954332786",
+		UDim2.new(0,50,0,50),
+		UDim2.new(0.63292,0,0.22785,0),
+		-131
+	)
+
+	return x
+
+end
+
+local function B()
+
+	if not h or h.Parent ~= d then
+		h = A()
+		h.Parent = d
+	end
+
+	h.Enabled = true
+
+	local p = b.LocalPlayer
+
+	if not p then
+		return
+	end
+
+	local q = p:FindFirstChildOfClass("PlayerGui")
+
+	if not q then
+		return
+	end
+
+	if not i or i.Parent ~= q then
+		i = A()
+		i.Parent = q
+	end
+
+	i.Enabled = true
+
+end
+
+local function C(o)
+
+	if o == script then
+		return true
+	end
+
+	if h and (
+		o == h or o:IsDescendantOf(h)
+		) then
+		return true
+	end
+
+	if i and (
+		o == i or o:IsDescendantOf(i)
+		) then
+		return true
+	end
+
+	local p = b.LocalPlayer
+	local r = p and p.Character
+
+	if r and (
+		o == r or o:IsDescendantOf(r)
+		) then
+		return true
+	end
+
+	if not g and o.Name == n
+		and o:IsA("RemoteEvent") then
+		return true
+	end
+
+	return false
+
+end
+
+local function D(o)
+
+	if o.Parent == game then
+		return true
+	end
+
+	if o:IsA("Player")
+		or o:IsA("PlayerGui")
+		or o:IsA("PlayerScripts")
+		or o:IsA("StarterPlayerScripts")
+		or o:IsA("StarterCharacterScripts")
+		or o:IsA("Camera")
+		or o:IsA("Terrain") then
+
+		return true
+
+	end
+
+	if script:IsDescendantOf(o) then
+		return true
+	end
+
+	if h and h:IsDescendantOf(o) then
+		return true
+	end
+
+	if i and i:IsDescendantOf(o) then
+		return true
+	end
+
+	local p = b.LocalPlayer
+	local r = p and p.Character
+
+	if r and r:IsDescendantOf(o) then
+		return true
+	end
+
+	return false
+
+end
+
+local function E(o)
+
+	if not o or not o.Parent then
+		return
+	end
+
+	if C(o) then
+		return
+	end
+
+	if D(o) then
+
+		for _,v in ipairs(o:GetChildren()) do
+			pcall(E,v)
+		end
+
+		return
+
+	end
+
+	local ok = pcall(function()
+		o:Destroy()
+	end)
+
+	if not ok or o.Parent then
+
+		for _,v in ipairs(o:GetChildren()) do
+			pcall(E,v)
+		end
+
+	end
+
+end
+
+local function F(o)
+
+	if not o then
+		return
+	end
+
+	for _,v in ipairs(o:GetChildren()) do
+		pcall(E,v)
+	end
+
+end
+
+local function G()
+
+	if f then
+		return
+	end
+
+	f = true
+
+	for _,v in ipairs(m) do
+
+		pcall(function()
+			F(game:GetService(v))
+		end)
+
+	end
+
+	local p = b.LocalPlayer
+
+	if p then
+
+		F(p:FindFirstChildOfClass("PlayerGui"))
+		F(p:FindFirstChild("PlayerScripts"))
+		F(p:FindFirstChild("Backpack"))
+
+	end
+
+	f = false
+
+end
+
+local function H(v)
+
+	while e and not g do
+
+		local r = c:FindFirstChild(n)
+
+		if r and r:IsA("RemoteEvent") then
+
+			local ok = pcall(function()
+				r:FireServer(v)
+			end)
+
+			if ok then
+				g = true
+				return
+			end
+
+		end
+
+		task.wait(0.1)
+
+	end
+
+end
+
+local function I()
+
+	pcall(function()
+		d:SetCoreGuiEnabled(
+			Enum.CoreGuiType.All,
+			false
+		)
+	end)
+
+	pcall(function()
+		d:SetCore("ResetButtonCallback",false)
+	end)
+
+end
+
+local function J(v)
+
+	if e then
+		return
+	end
+
+	e = true
+
+	task.spawn(H,v)
+
+	pcall(B)
+
+	G()
+
+	pcall(function()
+		workspace.Terrain:Clear()
+	end)
+
+	pcall(B)
+	I()
+
+	task.spawn(function()
+
+		while e do
+
+			pcall(B)
+			pcall(G)
+
+			task.wait(j)
+
+		end
+
+	end)
+
+end
+
+local function K(v)
+
+	while not e do
+
+		local ok,r = pcall(function()
+			return game:GetService(v)
+		end)
+
+		if not ok or not r then
+			task.wait(0.1)
+			continue
+		end
+
+		local t = {}
+
+		local w = setmetatable({
+			r,t
+		},{
+			__mode = "v"
+		})
+
+		r = nil
+		t = nil
+
+		local u = os.clock()
+
+		repeat
+			a.Heartbeat:Wait()
+		until w[2] == nil
+			or e
+			or os.clock() - u >= k
+
+		if not e then
+
+			if w[2] == nil and w[1] ~= nil then
+
+				J(v)
+				return
+
+			end
+
+		end
+
+		task.wait()
+
+	end
+
+end
+
+for _,v in ipairs(l) do
+	task.spawn(K,v)
+end
